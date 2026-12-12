@@ -1,0 +1,17 @@
+{
+  "title": "Compound interest in one minute",
+  "category": "Personal finance",
+  "color": "#0f766e",
+  "lang": "en",
+  "scenes": [
+    { "type": "title", "title": "Compound interest", "subtitle": "Why money grows faster than you expect", "narration": "Let's see why money left alone grows faster every year." },
+    { "type": "scene", "heading": "Interest on your interest", "text": "Each year you earn interest on the money you started with, plus last year's interest.", "background": "office",
+      "characters": [{ "who": "accountant", "pose": "point", "mood": "happy" }],
+      "props": [{ "name": "coins" }, { "name": "chart" }],
+      "narration": "Each year you earn interest not just on your savings, but on last year's interest too." },
+    { "type": "formula", "label": "The formula", "latex": "A = P\\left(1 + r\\right)^{t}", "example": "1,000 at 5% for 10 years = 1,629", "narration": "The amount equals the principal times one plus the rate, to the power of the years." },
+    { "type": "compare", "left": { "label": "Simple", "title": "1,500", "text": "1,000 at 5% for 10 years, interest on the start only" }, "right": { "label": "Compound", "title": "1,629", "text": "Same money, interest on interest" }, "narration": "Same money, same rate. Compounding wins, and the gap keeps growing." },
+    { "type": "quiz", "question": "What makes compound interest grow faster?", "options": ["A higher starting amount", "Interest earned on past interest", "Paying fees every year"], "correct": 1, "explain": "Every year's interest becomes part of the amount that earns interest.", "narration": "Quick check: what makes it grow faster?" },
+    { "type": "summary", "items": ["Interest is added to the amount", "Next year you earn interest on it too", "Time matters more than you think"], "narration": "Start early and let time do the work." }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jsonreel",
+  "version": "0.1.0",
+  "description": "JSON in, animated explainer video out. A tiny dependency-free browser player with characters, props, quizzes and narration, made for AI to write.",
+  "main": "src/jsonreel.js",
+  "files": ["src/", "schema/", "examples/", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 5070"
+  },
+  "keywords": ["video", "explainer", "animation", "svg", "json", "ai", "llm", "education", "storytelling", "no-dependencies"],
+  "repository": { "type": "git", "url": "git+https://github.com/leonkreso784-bit/jsonreel.git" },
+  "homepage": "https://leonkreso784-bit.github.io/jsonreel/",
+  "bugs": { "url": "https://github.com/leonkreso784-bit/jsonreel/issues" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

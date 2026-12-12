@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jsonreel: animated explainer videos from JSON</title>
+  <meta name="description" content="JSON in, animated explainer video out. A tiny dependency-free player with characters, props and scenes, made for AI to write.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <link rel="stylesheet" href="src/jsonreel.css">
+  <link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Open source · MIT · zero dependencies</p>
+      <h1>JSON in.<br><span>Animated explainer out.</span></h1>
+      <p class="lead">jsonreel turns a short script into an animated video that plays right in the browser: characters walk in, props pop up, quizzes wait for an answer. Your AI writes the JSON; jsonreel draws it.</p>
+      <div class="cta">
+        <a class="btn btn--main" href="#playground">Try the playground</a>
+        <a class="btn" href="https://github.com/leonkreso784-bit/jsonreel">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap demo" id="demo">
+      <div class="tabs" role="tablist" aria-label="Examples">
+        <button type="button" class="tab is-on" data-example="compound-interest" role="tab" aria-selected="true">Compound interest</button>
+        <button type="button" class="tab" data-example="photosynthesis" role="tab" aria-selected="false">Photosynthesis</button>
+        <button type="button" class="tab" data-example="hotel-check-in" role="tab" aria-selected="false">Hotel check-in</button>
+      </div>
+      <div id="player" class="player"></div>
+    </section>
+
+    <section class="wrap" id="playground">
+      <h2>Playground</h2>
+      <p class="sub">Edit the JSON and press Play. Errors explain exactly what to fix, so you can paste them back to your AI.</p>
+      <div class="pg">
+        <div class="pg-edit">
+          <textarea id="code" spellcheck="false" aria-label="Reel JSON"></textarea>
+          <div class="pg-bar">
+            <button type="button" class="btn btn--main" id="run">Play</button>
+            <button type="button" class="btn" id="copy-json">Copy JSON</button>
+            <span id="status" class="status" role="status"></span>
+          </div>
+          <ul id="errors" class="errors" hidden></ul>
+        </div>
+        <div id="pg-player" class="player"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="ai">
+      <h2>Let your AI write it</h2>
+      <p class="sub">Paste this into ChatGPT, Claude or any assistant, add your topic, and drop the answer into the playground.</p>
+      <div class="prompt">
+        <pre id="prompt-text"></pre>
+        <button type="button" class="btn btn--main" id="copy-prompt">Copy prompt</button>
+      </div>
+    </section>
+
+    <section class="wrap" id="library">
+      <h2>The library</h2>
+      <p class="sub">Scenes only <em>name</em> things from this library, so a script can never inject its own markup.</p>
+      <h3>Characters <small id="n-characters"></small></h3>
+      <div id="characters" class="grid grid--chars"></div>
+      <h3>Poses <small>for any character</small></h3>
+      <div id="poses" class="grid grid--chars"></div>
+      <h3>Props <small id="n-props"></small></h3>
+      <div id="props" class="grid grid--props"></div>
+      <h3>Backgrounds <small id="n-backgrounds"></small></h3>
+      <div id="backgrounds" class="grid grid--bgs"></div>
+    </section>
+
+    <section class="wrap" id="use">
+      <h2>Use it</h2>
+<pre class="code"><code>&lt;link rel="stylesheet" href="jsonreel.css"&gt;
+&lt;script src="library.js"&gt;&lt;/script&gt;
+&lt;script src="jsonreel.js"&gt;&lt;/script&gt;
+
+&lt;div id="reel"&gt;&lt;/div&gt;
+&lt;script&gt;
+  const reel = {
+    title: "Photosynthesis",
+    color: "#65a30d",
+    scenes: [
+      { type: "title", title: "Photosynthesis", narration: "How plants make food from light." },
+      { type: "scene", background: "classroom",
+        characters: [{ who: "professor2", pose: "point" }],
+        narration: "Plants turn light, water and air into sugar." }
+    ]
+  };
+  JsonReel.mount(document.getElementById("reel"), reel);
+&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>jsonreel is MIT licensed. Made by the people behind <a href="https://www.sokratstudy.com">Sokrat Study</a>.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" defer></script>
+  <script src="src/library.js" defer></script>
+  <script src="src/jsonreel.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</body>
+</html>

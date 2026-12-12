@@ -1,0 +1,16 @@
+{
+  "title": "Photosynthesis",
+  "category": "Biology",
+  "color": "#65a30d",
+  "lang": "en",
+  "scenes": [
+    { "type": "title", "title": "Photosynthesis", "subtitle": "How plants make food from light", "narration": "How does a plant make its own food? With light." },
+    { "type": "term", "term": "Photosynthesis", "definition": "The process in which plants use light energy to turn water and carbon dioxide into sugar and oxygen.", "narration": "Plants use light to turn water and carbon dioxide into sugar and oxygen." },
+    { "type": "list", "heading": "What a plant needs", "items": ["Light from the sun", "Water from the roots", "Carbon dioxide from the air"], "narration": "Three ingredients: light, water and carbon dioxide." },
+    { "type": "scene", "heading": "In the classroom", "text": "The teacher explains, a student asks why leaves are green.", "background": "classroom",
+      "characters": [{ "who": "professor2", "pose": "point", "mood": "happy", "motion": "approach" }, { "who": "student", "pose": "wave", "mood": "think", "motion": "enter" }],
+      "narration": "Leaves are green because chlorophyll reflects green light and absorbs the rest." },
+    { "type": "quiz", "question": "Which gas do plants release?", "options": ["Carbon dioxide", "Oxygen", "Nitrogen"], "correct": 1, "explain": "Plants take in carbon dioxide and release oxygen.", "narration": "Which gas do plants give back to the air?" },
+    { "type": "summary", "items": ["Light is the energy source", "Sugar is the food", "Oxygen is the gift to us"], "narration": "Light in, sugar and oxygen out." }
+  ]
+}

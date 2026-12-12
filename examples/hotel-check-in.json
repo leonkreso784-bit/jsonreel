@@ -1,0 +1,17 @@
+{
+  "title": "A smooth hotel check-in",
+  "category": "Hospitality",
+  "color": "#7c3aed",
+  "lang": "en",
+  "scenes": [
+    { "type": "title", "title": "The perfect check-in", "subtitle": "Three minutes that shape a whole stay", "narration": "The first three minutes shape a guest's whole stay." },
+    { "type": "scene", "heading": "Welcome", "text": "Greet the guest by name, with eye contact and a smile.", "background": "office",
+      "characters": [{ "who": "receptionist", "pose": "wave", "mood": "happy", "motion": "still" }, { "who": "tourist", "pose": "stand", "mood": "calm", "motion": "enter" }],
+      "props": [{ "name": "laptop" }],
+      "narration": "Greet the guest by name, look up, smile." },
+    { "type": "list", "heading": "Before the key", "items": ["Confirm the booking and dates", "Explain breakfast and Wi-Fi", "Ask if they need anything else"], "narration": "Confirm, explain, ask. Then hand over the key." },
+    { "type": "compare", "left": { "label": "Rushed", "title": "Key and go", "text": "Fast, but the guest has questions later" }, "right": { "label": "Warm", "title": "Two extra minutes", "text": "Fewer calls to the desk, better reviews" }, "narration": "Two extra minutes at the desk save calls later." },
+    { "type": "quiz", "question": "What should come first?", "options": ["Asking for a card", "Greeting the guest", "Handing over the key"], "correct": 1, "explain": "The greeting sets the tone for everything after it.", "narration": "What comes first at check-in?" },
+    { "type": "summary", "items": ["Greet by name", "Confirm and explain", "Offer help before they ask"], "narration": "Greet, confirm, offer help." }
+  ]
+}

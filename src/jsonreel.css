@@ -1,0 +1,214 @@
+/*!
+ * jsonreel — styles · https://github.com/leonkreso784-bit/jsonreel · MIT License
+ * The stage is a full fill of the reel colour (`--jr-acc`); text colour comes from `data-ink`
+ * (dark or light, picked for contrast). Override the variables below to theme it.
+ */
+.jr {
+    --jr-radius: 18px;
+    --jr-radius-sm: 12px;
+    --jr-font: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+    font-family: var(--jr-font);
+    box-sizing: border-box;
+}
+.jr *, .jr *::before, .jr *::after { box-sizing: inherit; }
+.jr-icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.jr-btn--main .jr-icon { width: 22px; height: 22px; }
+.jr-items .jr-icon { width: 18px; height: 18px; }
+.jr {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 460px;
+    padding: 1rem 1rem 0.75rem;
+    border-radius: var(--jr-radius);
+    background-color: var(--jr-acc, #4f46e5);
+    background-image: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, #fff 22%, transparent), transparent 60%);
+    box-shadow: 0 10px 30px -12px rgba(0,0,0,.35);
+    color: #fff;
+    overflow: hidden;
+}
+.jr[data-ink="dark"] { color: #0f172a; }
+.jr[data-ink="light"] { color: #fff; }
+@media (min-width: 768px) { .jr { aspect-ratio: 16 / 9; min-height: 0; padding: 1.25rem 1.5rem 1rem; } }
+
+/* Progress bars (like "stories"): finished ones are full, the active one fills over the scene. */
+.jr-bars { display: flex; gap: 6px; }
+.jr-bar { flex: 1; height: 4px; border-radius: 999px; background: color-mix(in srgb, currentColor 28%, transparent); overflow: hidden; }
+.jr-bar > span { display: block; height: 100%; width: 0; background: currentColor; }
+.jr-bar.is-done > span { width: 100%; }
+.jr-bar.is-on > span { animation: jr-bar var(--jr-dur, 5000ms) linear forwards; }
+.jr.is-paused .jr-bar.is-on > span { animation-play-state: paused; }
+@keyframes jr-bar { from { width: 0; } to { width: 100%; } }
+
+.jr-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.jr-scene { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 0.75rem; animation: jr-in 0.5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes jr-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.jr-k { font-size: .75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.jr-big { margin: 0; font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.jr-h { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.jr-t { margin: 0; font-size: 1.125rem; line-height: 1.45; }
+
+.jr-card {
+    background: color-mix(in srgb, #fff 16%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+    border-radius: var(--jr-radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.jr-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.jr-items > li { flex-direction: row; align-items: center; gap: 0.6rem; font-size: 1.125rem; animation: jr-in 0.5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--jr-i, 0) * 0.35s + 0.2s); }
+.jr-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (max-width: 480px) { .jr-cmp { grid-template-columns: minmax(0, 1fr); } }
+.jr-formula { align-items: center; font-size: 1.25rem; overflow-x: auto; }
+
+.jr-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+.jr-opt {
+    min-height: 44px;
+    text-align: left;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: inherit;
+    padding: 0.7rem 1rem;
+    border-radius: var(--jr-radius-sm);
+    border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+    background: color-mix(in srgb, #fff 16%, transparent);
+    cursor: pointer;
+}
+.jr-opt:disabled { cursor: default; }
+.jr-opt.is-ok { background: #16a34a; color: #fff; border-color: transparent; }
+.jr-opt.is-bad { background: #dc2626; color: #fff; border-color: transparent; }
+
+.jr-caption {
+    margin: 0;
+    align-self: center;
+    max-width: 640px;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.4;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--jr-radius-sm);
+    background: color-mix(in srgb, #000 30%, transparent);
+    color: #fff;
+}
+
+.jr-controls { display: flex; align-items: center; gap: 0.5rem; }
+.jr-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    background: color-mix(in srgb, #fff 22%, transparent);
+    cursor: pointer;
+}
+.jr-btn--main { width: 52px; height: 52px; background: #fff; color: #000; }
+.jr-count { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+    .jr-scene, .jr-items > li { animation: none; }
+    .jr-bar.is-on > span { animation: none; width: 100%; }
+}
+
+/* ===== SCENE — characters, props and backgrounds from the library (library.js) =====
+   The art has its OWN colours (flat vector), so it is not under `data-ink`; the text above it is. */
+.jr-scene--scene { height: 100%; }
+.jrp {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    border-radius: var(--jr-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 14px -6px rgba(0,0,0,.25);
+}
+.jrp--plain { background: color-mix(in srgb, #fff 16%, transparent); box-shadow: none; }
+.jrp > .jrl-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jrp-char { position: absolute; bottom: 5%; height: 84%; aspect-ratio: 1 / 2; }
+.jrp-phase { position: absolute; inset: 0; }
+.jrp-phase > svg { display: block; width: 100%; height: 100%; }
+.jrp-char--l { left: 5%; }
+.jrp-char--r { right: 5%; --jrp-d: 0.35s; }
+.jrp-char--r svg.ch { transform: scaleX(-1); }
+.jrp--l1 .jrp-char--l { left: 8%; }
+.jrp-props { position: absolute; left: 24%; right: 24%; bottom: 7%; height: 58%; display: flex; justify-content: center; align-items: flex-end; gap: 4%; }
+.jrp--l0 .jrp-props { left: 8%; right: 8%; height: 62%; }
+.jrp--l1 .jrp-props { left: 34%; right: 6%; height: 58%; }
+.jrp-p { flex: 1 1 0; max-width: 48%; height: 100%; animation: jrp-pop 0.55s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--jrl-i, 0) * 0.3s + 0.4s); }
+.jrp-p > svg { display: block; width: 100%; height: 100%; }
+
+/* Life in a scene: the head sways, a hand waves, legs step, the scale settles, bars grow, the gear turns. */
+.jrp .ch-head { animation: jrp-head 3.4s ease-in-out infinite; }
+.jrp [data-pose="wave"] .ch-foreR { animation: jrp-wave 0.9s ease-in-out infinite alternate; }
+.jrp [data-pose="walk"] .ch-legL { animation: jrp-step 0.55s ease-in-out infinite alternate; }
+.jrp [data-pose="walk"] .ch-legR { animation: jrp-step 0.55s ease-in-out infinite alternate-reverse; }
+.jrp .jrl-beam { animation: jrp-scale 1.6s cubic-bezier(.3, 1.6, .5, 1) 0.6s both; }
+.jrp .jrl-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: jrp-grow 0.6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--jrl-i, 0) * 0.15s + 0.7s); }
+.jrp .jrl-gear { transform-box: fill-box; transform-origin: 50% 50%; animation: jrp-spin 6s linear infinite; }
+
+/* MOTION (closed set). `enter`/`approach` draw the character TWICE: walking (legs step, body bobs)
+   while it travels, then the final pose takes over when it stops. The right character starts
+   0.35 s later (`--jrp-d`) so two characters don't enter like a mirror. */
+.jrp-char--still, .jrp-char--jump, .jrp-char--nod { animation: jrp-enter-l 0.7s cubic-bezier(.2, .8, .2, 1) var(--jrp-d, 0s) both; }
+.jrp-char--r.jrp-char--still, .jrp-char--r.jrp-char--jump, .jrp-char--r.jrp-char--nod { animation-name: jrp-enter-r; }
+.jrp-char--enter { animation: jrp-walk-l 1.9s cubic-bezier(.35, .1, .45, 1) var(--jrp-d, 0s) both; }
+.jrp-char--r.jrp-char--enter { animation-name: jrp-walk-r; }
+.jrp-char--approach { animation: jrp-approach-l 1.3s cubic-bezier(.35, .1, .45, 1) var(--jrp-d, 0s) both; }
+.jrp-char--r.jrp-char--approach { animation-name: jrp-approach-r; }
+.jrp-char--enter .jrp-phase--walk { animation: jrp-out 0.25s linear calc(var(--jrp-d, 0s) + 1.75s) both; }
+.jrp-char--enter .jrp-phase--after { animation: jrp-in 0.25s linear calc(var(--jrp-d, 0s) + 1.75s) both; }
+.jrp-char--approach .jrp-phase--walk { animation: jrp-out 0.25s linear calc(var(--jrp-d, 0s) + 1.15s) both; }
+.jrp-char--approach .jrp-phase--after { animation: jrp-in 0.25s linear calc(var(--jrp-d, 0s) + 1.15s) both; }
+.jrp-char--jump .jrp-phase { animation: jrp-jump 0.5s cubic-bezier(.3, 0, .5, 1) calc(var(--jrp-d, 0s) + 0.8s) 3 both; }
+
+/* Small signs of life for EVERY character: breathing and blinking (the right one on another beat). */
+.jrp .ch-body { animation: jrp-breathe 3.2s ease-in-out infinite; }
+.jrp .ch-eyes { animation: jrp-blink 4.6s linear infinite; }
+.jrp-char--r .ch-eyes { animation-delay: -2.2s; }
+.jrp-phase--walk .ch-body { animation: jrp-bob 0.275s ease-in-out infinite alternate; }
+.jrp-char--nod .ch-head { animation: jrp-nod 0.6s ease-in-out calc(var(--jrp-d, 0s) + 0.8s) 3; }
+
+@keyframes jrp-walk-l { from { transform: translateX(-170%); } to { transform: none; } }
+@keyframes jrp-walk-r { from { transform: translateX(170%); } to { transform: none; } }
+@keyframes jrp-approach-l { from { transform: translateX(-55%); } to { transform: none; } }
+@keyframes jrp-approach-r { from { transform: translateX(55%); } to { transform: none; } }
+@keyframes jrp-out { to { opacity: 0; } }
+@keyframes jrp-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jrp-bob { from { transform: translateY(0); } to { transform: translateY(-1.6%); } }
+@keyframes jrp-jump { 0%, 100% { transform: none; } 45% { transform: translateY(-14%); } }
+@keyframes jrp-nod { 0%, 100% { transform: none; } 50% { transform: translateY(2.5%) rotate(5deg); } }
+@keyframes jrp-breathe { 0%, 100% { transform: none; } 50% { transform: scaleY(1.012); } }
+@keyframes jrp-blink { 0%, 94%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
+@keyframes jrp-enter-l { from { opacity: 0; transform: translateX(-40%); } to { opacity: 1; transform: none; } }
+@keyframes jrp-enter-r { from { opacity: 0; transform: translateX(40%); } to { opacity: 1; transform: none; } }
+@keyframes jrp-pop { from { opacity: 0; transform: translateY(12%) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes jrp-head { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.5deg); } }
+@keyframes jrp-wave { from { transform: rotate(-18deg); } to { transform: rotate(16deg); } }
+@keyframes jrp-step { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes jrp-scale { from { transform: rotate(-9deg); } to { transform: rotate(0deg); } }
+@keyframes jrp-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes jrp-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .jrp-phase--walk { display: none; }
+    .jrp-char, .jrp-phase, .jrp .ch-body, .jrp .ch-eyes, .jrp-p, .jrp .ch-head, .jrp .ch-foreR, .jrp .ch-legL, .jrp .ch-legR, .jrp .jrl-beam, .jrp .jrl-bar, .jrp .jrl-gear { animation: none; }
+}
+
+
+
+/* Low screens (small phones in a short container): smaller type so a scene fits without clipping. */
+@media (max-height: 700px) and (max-width: 767px) {
+    .jr { gap: 0.5rem; padding: 0.75rem 0.75rem 0.6rem; }
+    .jr-big { font-size: 2.25rem; }
+    .jr-h { font-size: 1.25rem; }
+    .jr-t, .jr-items > li, .jr-opt { font-size: 1rem; }
+    .jr-caption { font-size: .875rem; }
+    .jr-card { padding: 0.7rem 0.9rem; }
+    .jrp { min-height: 140px; }
+}
