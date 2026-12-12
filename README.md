@@ -159,11 +159,13 @@ draws short videos for university subjects.
 Hi, I'm **Leon Kreso**. I build websites, automation, 3D and motion graphics, and jsonreel is one of the
 small tools I make along the way.
 
-- **[Sokrat Study](https://www.sokratstudy.com)**: a study platform where you write a term once and get
-  flashcards, quizzes and fill-in exercises. Grew from 100 to 800 users in a month.
-- **HotelixSim**: a hotel management simulation for hospitality students, currently in a startup incubator.
+- **[Sokrat Study](https://www.sokratstudy.com)**: a free, open-source study platform built around an MCP
+  connector. Students connect Claude or ChatGPT, and their assistant turns notes into flashcards, quizzes
+  and a full study text. 64 subjects at 3 faculties, 800 users in its first month. jsonreel started there.
+- **HotelixSim**: a hotel management simulation for hospitality students, in the STEP RI startup incubator.
 - **[Ivana White for LaSalle](https://www.ivanawhiteforlasalle.ca)**: campaign website for a town council
   run in Ontario, with contact and lawn-sign forms, events and endorsements. She was elected.
+- **StageMedia (Opatija)**: automation that turns a photo and a short note into a branded Instagram Reel.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Leon%20Kreso-0a66c2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/leon-kreso-16b518339/)
 [![GitHub](https://img.shields.io/badge/GitHub-leonkreso784--bit-181717?style=flat-square&logo=github)](https://github.com/leonkreso784-bit)
