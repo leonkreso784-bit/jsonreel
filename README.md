@@ -125,6 +125,7 @@ const player = JsonReel.mount(element, reel, {
   speak: (text, lang) => {}, // your own TTS; return a Promise that resolves when it has finished
   labels: { check: "Test yourself" }, // translate the interface
   onScene: (index, scene) => {},
+  onAnswer: ({ index, scene, choice, correct }) => {}, // a quiz was answered (once per quiz)
   onEnd: () => {}
 });
 player.play(); player.pause(); player.next(); player.prev(); player.goTo(2); player.destroy();

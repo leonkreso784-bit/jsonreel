@@ -168,7 +168,8 @@
    * @param {HTMLElement} host
    * @param {{title?:string, category?:string, color?:string, lang?:string, scenes:object[]}} reel
    * @param {{autoplay?:boolean, sound?:boolean, speak?:(text:string, lang:string)=>Promise<void>,
-   *          labels?:object, library?:object, onEnd?:Function, onScene?:Function}} [opts]
+   *          labels?:object, library?:object, onEnd?:Function, onScene?:Function,
+   *          onAnswer?:(answer:{index:number, scene:object, choice:number, correct:boolean})=>void}} [opts]
    * @returns {{play:Function, pause:Function, next:Function, prev:Function, goTo:Function, destroy:Function}}
    */
   function mount(host, reel, opts) {
@@ -307,6 +308,8 @@
         ex.insertAdjacentHTML('afterbegin', '<strong>' + esc(pick === sc.correct ? labels.correct : labels.wrong) + '</strong> ');
       }
       drawControls();
+      // Lets the host page record the answer, e.g. to bring a missed question back later (spaced review).
+      if (typeof opts.onAnswer === 'function') opts.onAnswer({ index: st.i, scene: sc, choice: pick, correct: pick === sc.correct });
       st.speaking = false;
       schedule(duration({ narration: sc.explain }));
       if (st.sound && st.playing) talk();
